@@ -58,8 +58,8 @@ img {
 }
 .title-bar-text {
   .icon {
-    width: 20px;
-    height: 20px;
+    width: 15px;
+    height: 15px;
     margin-right: 5px;
   }
   display: flex;
@@ -68,16 +68,16 @@ img {
 	justify-content: flex-start;
 	align-items: center;
 	align-content: stretch;
-  text-overflow: ellipsis;
-  overflow: hidden;
-  white-space: nowrap;
-  padding: 0;
+  // text-overflow: ellipsis;
+  // overflow: hidden;
+  // white-space: nowrap;
+  // padding: 0;
 }
 .window {
   page-break-inside: avoid;
   margin: ${ mw }px;
   width: ${ w }px;
-  font-size: 10pt;
+  // font-size: 10pt;
   box-sizing: border-box;
 
 	display: flex;
@@ -194,7 +194,6 @@ class Element {
           <div class="title-bar-controls">
             <!-- <button aria-label="Minimize" onclick=${ minimize }></button> -->
             <button aria-label="Maximize" onclick=${ maximize }></button>
-            <button aria-label="Close" class="no-display"></button>
           </div>
         </div>
         <div class="window-body ${ this.minimized ? "no-display" : "" }">
