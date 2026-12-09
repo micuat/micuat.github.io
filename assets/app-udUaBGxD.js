@@ -512,7 +512,7 @@ this.maximized=!1}toggleMinimize(){this.maximized?(this.minimized=!1,this.maximi
     `}}const bp=[{featured:!1,img:"/underconstruction.gif",title:"🚧#UnderConstruction",alt:"under construction 90s banner",media:"GIF",progress:1,year:"2023-",text:bt`
     <div>
       <div>
-        The website is currently (and forever) underconstruction. Finally it is upgraded to "XP". But you can find the old "98" version <a href="/2022">here</a> (its contents will not be updated, though).
+        The website is currently (and forever) underconstruction. After many years, it is upgraded to "Windows 7". Not sure what the next upgrade would be.
       </div>
       <div>
         GIF taken from
