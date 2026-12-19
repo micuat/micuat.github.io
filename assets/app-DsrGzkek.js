@@ -498,7 +498,7 @@ img {
   text-align: right;
 }
 `;class bp{constructor(t){this.params=t,this.minimized=!1;//!!params.featured === false;
-this.maximized=!1}toggleMinimize(){this.maximized?(this.minimized=!1,this.maximized=!1):(this.minimized=!this.minimized,this.maximized=!1)}toggleMaximize(){this.maximized=!this.maximized,this.minimized=!1}html(t,n){const i=encodeURIComponent(t.params.project);i&&i==encodeURIComponent(this.params.title)?this.maximized=!0:this.maximized=!1;const u=c=>{this.toggleMinimize(),n("render")},o=c=>{this.toggleMaximize(),this.maximized?n("pushState",encodeURIComponent(this.params.title)):n("pushState","/")};return dt`
+this.maximized=!1}toggleMinimize(){this.maximized?(this.minimized=!1,this.maximized=!1):(this.minimized=!this.minimized,this.maximized=!1)}toggleMaximize(){this.maximized=!this.maximized,this.minimized=!1}html(t,n){const i=encodeURIComponent(t.params.project);i&&i==encodeURIComponent(this.params.title)?this.maximized=!0:this.maximized=!1;const u=c=>{this.toggleMinimize(),n("render")},o=c=>{this.toggleMaximize(),this.maximized?n("pushState","#"+encodeURIComponent(this.params.title)):n("pushState","/")};return dt`
     <div class="window-wrap">
       <div class="window" id="${encodeURIComponent(this.params.title)}">
         <div class="title-bar">
@@ -715,4 +715,4 @@ Who is Naoto Hieda? Seems to me, is the essential, existential question that Nao
     <div>
       <a href="/"> 404 with love ❤ back to top! </a>
     </div>
-  `}gn.route("/",Sf);gn.route("/:project",Sf);gn.mount("#choomount");
+  `}gn.route("/",Sf);gn.route("#:project",Sf);gn.mount("#choomount");
