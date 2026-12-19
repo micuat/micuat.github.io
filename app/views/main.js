@@ -210,7 +210,7 @@ class Element {
     const maximize = (e) => {
       this.toggleMaximize();
       if (this.maximized) {
-        emit("pushState", encodeURIComponent(this.params.title));
+        emit("pushState", "#" + encodeURIComponent(this.params.title));
       }
       else {
         emit("pushState", "/");
