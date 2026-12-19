@@ -327,17 +327,23 @@ const contents = [
     alt: "banner of naoto overlaid on gif images hanging on a fence, in front of a church",
     icon: "/favicon-32-banner.png",
     media: "Banner",
-    year: "2021",
+    year: "2021-2024",
     text: html`
     <div>
-      <div>
+      <p>
         Best Practices in Under Construction: First shown at KHMN 2021, then at KHM Rundgang 2026 (shown above).
-      </div>
-      <div>
-        New Banner: First shown at KHM Rundgang 2023, then at Kunstpreis 2024 der Freunde der KHM exhibition.
-      </div>
+      </p>
 
-      <img src="https://img.glitches.me/images/2023/07/26/naoto-new-banner.jpg" />
+      <img src="https://img.glitches.me/images/2023/07/26/naoto-new-banner.jpg" alt="Naoto's face printed on a banner with distorted background, displayed outside hiding construction material"/>
+
+      <p>
+        New Banner: First shown at KHM Rundgang 2023, then at Kunstpreis 2024 der Freunde der KHM exhibition.
+      </p>
+
+      <img src="https://naoto-portfolio.glitches.me/telliskivi-banner.jpg" alt="side-by-side image of Naoto's banner and Jorge's banner, hanging on a wooden frame of a bench"/>
+      <p>
+        Banners produced in 2024 for the project Stage for Digital, Contagious and Networked Bodies and Code (SFDCANBAC++) by Jorge Guevara and Naoto Hieda, supported by MODINA project.
+      </p>
     </div>`,
   },
   {
@@ -490,17 +496,25 @@ Who is Naoto Hieda? Seems to me, is the essential, existential question that Nao
     featured: false,
     img: "53378405309_445f9d96f6_o.jpg",
     alt: "media installation with construction fences, prints and projections",
-    title: "Code, Remix, Break & Glitch",
+    title: "Hydra Workshops",
     icon: "favicon-32-dw.png",
-    media: "Workshop, Exhibition",
-    year: "2023",
+    media: "Workshop",
+    year: "2021-",
     text: html`
     <div>
       <p>
-      Youth workshop by Naoto Hieda & Franka Osthoff took place at <a href="https://www.digitale-welten.org" target="_blank">Digitale Welten 2023</a>
+        I have been giving Hydra beginner workshops, including a youth workshop by Naoto Hieda & Franka Osthoff took place at <a href="https://www.digitale-welten.org" target="_blank">Digitale Welten 2023</a> (Photo: Lenz aka. Eray Aydin).
       </p>
       <p>
-      Photo: Lenz aka. Eray Aydin
+        Workshops are offered to students and artists, from 1-hour crash course (such as at <a href="https://ccfest.rocks/" target="_blank">CCFest</a> and <a href="https://www.aavistusfestival.fi/" target="_blank">Aavistus Festival</a>) to a week-long course (taught at Hochschule Luzern and HfS Ernst Busch). It can be offered in-person or online. If you are interested, please contact me for details.
+      </p>
+      <img src="https://naoto-portfolio.glitches.me/Aavistus_2024_HKM_Workshop_NaotoHieda_SusseSepp%C3%A4l%C3%A4-4.jpg" alt="Naoto raising their hand in front of workshop material on screen, where participants are also seen" />
+      <p>
+        Photo above by Susse Seppälä
+      </p>
+      <img src="https://naoto-portfolio.glitches.me/2026-12-18-hslu.png" alt="images of distorted and colorful A's overlaid with code editor" />
+      <p>
+        Performance "the dancing A" by Jana and Nina, students at Hochschule Luzern
       </p>
     </div>`,
   },
