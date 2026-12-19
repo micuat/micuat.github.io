@@ -5,7 +5,7 @@ export default (state, emitter) => {
   function initHydra() {
     const bgImg = new Image();
 
-    solid(0.2,0.2,1)
+    osc(1.2,0,1.5).modulate(osc(3,.3),1)
     .layer(shape(4,.18,0).r().scroll( .1, .1))
     .layer(shape(4,.18,0).r().scroll(-.1, .1))
     .layer(shape(4,.18,0).r().scroll(-.1,-.1))
