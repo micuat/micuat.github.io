@@ -18,8 +18,8 @@ align-items: center;
 align-content: center;
 padding: 10px;
 img.emoji {
-  width: 20px;
-  height: 20px;
+  width: 15px;
+  height: 15px;
   margin-right: 5px;
 }
 .windows {
@@ -29,6 +29,7 @@ img.emoji {
   // justify-content: flex-start;
   // align-items: baseline;
   // align-content: flex-start;
+
   @media only screen and (min-width: ${ (w + mw) * 2.2 }px) {
     -moz-column-count: 2;
     -webkit-column-count: 2;
@@ -51,6 +52,18 @@ img.emoji {
     -moz-column-count: 5;
     -webkit-column-count: 5;
     column-count: 5;
+  }
+
+  img {
+    cursor: pointer;
+  }
+  button[aria-label="Maximize"] {
+    cursor: pointer;
+  }
+
+  blockquote {
+    padding: 0;
+    margin: 0;
   }
 }
 img {
@@ -86,6 +99,14 @@ img {
 	justify-content: space-between;
 	align-items: stretch;
 	align-content: stretch;
+  .window-body {
+    >div {
+      padding: 10px;
+    }
+    div:not(:last-child) {
+      margin-bottom: 10px;
+    }
+  }
 }
 .window-wrap.full {
   position: fixed;
@@ -198,6 +219,7 @@ class Element {
         </div>
         <div class="window-body ${ this.minimized ? "no-display" : "" }">
           ${ this.params.img ? html`<img onclick=${ maximize } alt="${ this.alt }" src="${ this.params.img }" />` : "" }
+          ${ this.params.alt && (this.maximized || this.params.img == null) ? html`<div><i>${ this.params.alt }</i></div>` : "" }
           ${ this.params.text && (this.maximized || this.params.img == null) ? html`<div>${ this.params.text }</div>` : "" }
         </div>
         <div class="status-bar">
@@ -240,6 +262,27 @@ const contents = [
   },
   {
     featured: true,
+    img: "/2026-11-10-grid.png",
+    title: "grid.glitches.me",
+    alt: "three hand-drawn grids, shaping like a flower, swirl and curly lines shaping outline of x, on a white background",
+    icon: "/grid-favicon32.ico",
+    media: "Net Art",
+    year: "2026",
+    text: html`
+    <div>
+      <div>
+        The netart work grid.glitches.me is a proposal to collectively find possible permutations of grids. My first Processing sketch back in 2009 was a simple grid of vertical and horizontal lines. Since then, I have explored numerous patterns, and always came back to a simple grid. Now, I want to question how we can transform the rigidity of a grid through collective actions of gridding, drawing, knotting, twisting and remixing.
+      </div>
+      <div>
+        Presented at Spiel und Objekt, Hochschule für Schauspielkunst Ernst Busch (2026).
+      </div>
+      <div>
+        Try it out <a href="https://grid.glitches.me/" target="_blank">here</a>.
+      </div>
+    </div>`,
+  },
+  {
+    featured: true,
     img: "/2026-06-07-data-mama.jpg",
     title: "🤖Data Trash Snack Bar",
     alt: "Naoto on a stage in a flashy costume, walking through words projected on a wall",
@@ -249,7 +292,10 @@ const contents = [
     text: html`
     <div>
       <div>
-        Showing of the TalentLAB residency as a collective Data Mama (Dan Xu, Yurika Yamamoto, Pinyao Liu and Naoto Hieda). Photo: Bohumil Kostohryz
+        Showing of the TalentLAB residency as a collective Data Mama (Dan Xu, Yurika Yamamoto, Pinyao Liu and Naoto Hieda).
+      </div>
+      <div>
+        Photo: Bohumil Kostohryz
       </div>
     </div>`,
   },
@@ -364,7 +410,6 @@ The project card.glitches.me, which merges the web technology with embodied danc
   {
     featured: true,
     title: "🔮Who is Naoto?",
-    alt: "under construction 90s banner",
     // icon: "/favicon-32-new.png",
     media: "Quote",
     year: "2024",
@@ -628,7 +673,9 @@ export default function(state, emit) {
             </div>
           </div>
           <div class="window-body">
-            Welcome to Naoto's homepage! Press image or maximize button on the top right of each window for more information.
+            <div>
+              Welcome to Naoto's homepage! Press image or maximize button on the top right of each window for more information.
+            </div>
 
           </div>
         </div>
