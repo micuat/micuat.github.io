@@ -12,7 +12,7 @@ export default (state, emitter) => {
     .layer(shape(4,.18,0).r().scroll( .1,-.1))
     .modulateRotate(osc(1,1).brightness(-0.5),.3)
     .scale(1.5)
-    .modulateRotate(shape(4,0,1),()=>(document.documentElement.scrollTop || document.body.scrollTop)*0.01)
+    .modulateRotate(shape(999,0,1),()=>(document.documentElement.scrollTop || document.body.scrollTop)*0.01)
     // .modulate(
     //   osc(20,0.01).modulate(solid(()=>(document.documentElement.scrollTop || document.body.scrollTop)*0.05))
     //   .color(0,1),.1)
