@@ -307,10 +307,16 @@ const contents = [
     text: html`
     <div>
       <div>
-        Showing of the TalentLAB residency as a collective Data Mama (Dan Xu, Yurika Yamamoto, Pinyao Liu and Naoto Hieda).
+        Showing of the TalentLAB residency as a collective Data Mama (<a href="https://danxxxu.github.io/" target="_blank">Dan Xu</a>, <a href="https://yurikasyamamoto.com/" target="_blank">Yurika Yamamoto</a>, <a href="https://www.instagram.com/pinyaooo/" target="_blank">Pinyao Liu</a> and Naoto Hieda).
       </div>
       <div>
-        Photo: Bohumil Kostohryz
+        Data Trash Snack Bar, is a scratch performance inspired by the setting and emotional exchange of an Asian snack bar or "midnight diner". We explore the problems induced by technologies like AI chatbots, including the phenomenon of "artificial intimacy". This multidisciplinary work fuses live performance, technology, and participatory processes to examine how human relationships and expertise are changing when consumers seek assistance from seemingly enlightened machine entities.
+      </div>
+      <div>
+        Full video can be found <a href="https://vimeo.com/1203914831/b854355018" target="_blank">here</a>. Work-in-progress interactive page can be found <a href="https://data-mama.glitches.me/" target="_blank">here</a>. Dan's Data Mama gallery can be found <a href="https://danxxxu.github.io/data_trash_gallery/" target="_blank">here</a>.
+      </div>
+      <div>
+        Supported by Théâtres de la Ville de Luxembourg. Mentored by Sarah Baltzinger & Isaiah Wilson. Photo: Bohumil Kostohryz
       </div>
     </div>`,
   },
@@ -330,6 +336,8 @@ const contents = [
       <div>
         New Banner: First shown at KHM Rundgang 2023, then at Kunstpreis 2024 der Freunde der KHM exhibition.
       </div>
+
+      <img src="https://img.glitches.me/images/2023/07/26/naoto-new-banner.jpg" />
     </div>`,
   },
   {
