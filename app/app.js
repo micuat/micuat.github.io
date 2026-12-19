@@ -22,6 +22,7 @@ function notFound() {
 import mainView from "./views/main.js";
 
 app.route("/", mainView);
+app.route('/:project', mainView)
 
 // start app
 app.mount("#choomount");

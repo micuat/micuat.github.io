@@ -6,7 +6,7 @@ import twemoji from "@discordapp/twemoji";
 
 import HydraElement from "../components/hydra-element.js";
 
-const w = 300;
+const w = 325;
 const mw = 10;
 
 const mainCss = css`
@@ -193,18 +193,33 @@ class Element {
     this.minimized = false;
   }
   html(state, emit) {
+    const currentProject = encodeURIComponent(state.params.project);
+
+    if (currentProject && currentProject == encodeURIComponent(this.params.title)) {
+      this.maximized = true;
+    }
+    else {
+      this.maximized = false;
+    }
+
     const minimize = (e) => {
       this.toggleMinimize();
       emit("render");
     }
     const maximize = (e) => {
       this.toggleMaximize();
-      emit("render");
+      if (this.maximized) {
+        emit("pushState", encodeURIComponent(this.params.title));
+      }
+      else {
+        emit("pushState", "/");
+      }
+      // emit("render");
     }
 
     return html`
     <div class="window-wrap">
-      <div class="window">
+      <div class="window" id="${ encodeURIComponent(this.params.title) }">
         <div class="title-bar">
           <div class="title-bar-text">
             ${ this.params.icon ? html`
@@ -303,7 +318,7 @@ const contents = [
     featured: true,
     img: "/2026-07-14-banner.jpeg",
     title: "Banner Series",
-    alt: "banner of naoto overlaid on gif images, displayed outside",
+    alt: "banner of naoto overlaid on gif images hanging on a fence, in front of a church",
     icon: "/favicon-32-banner.png",
     media: "Banner",
     year: "2021",
@@ -546,7 +561,7 @@ Who is Naoto Hieda? Seems to me, is the essential, existential question that Nao
     featured: false,
     img: "/thesis.jpg",
     title: "📕Neuroqueerness and Decolonization in Media art",
-    alt: "tbd",
+    alt: "thesis covered in colorful pattern, standing next to a postcard with parrots with the same color scheme",
     media: "Publication",
     year: "2023",
     text: html`

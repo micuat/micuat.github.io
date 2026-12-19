@@ -22,5 +22,17 @@ export default (state, emitter) => {
   }
   emitter.on("DOMContentLoaded", () => {
     initHydra();
+    if (state.route == ":project") {
+      setTimeout(() => {
+        document.getElementById(encodeURIComponent(state.params.project)).scrollIntoView({ behavior: "smooth", block: "start" }); 
+      }, 100);
+    }
   });
+  emitter.on('navigate', () => {
+    if (state.route == ":project") {
+      setTimeout(() => {
+        document.getElementById(encodeURIComponent(state.params.project)).scrollIntoView({ behavior: "smooth", block: "start" }); 
+      }, 100);
+    }
+  })
 }
