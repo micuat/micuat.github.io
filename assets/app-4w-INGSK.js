@@ -355,6 +355,7 @@ img.emoji {
   // justify-content: flex-start;
   // align-items: baseline;
   // align-content: flex-start;
+  overflow: auto;
 
   @media only screen and (min-width: ${(jr+zr)*2.2}px) {
     -moz-column-count: 2;
