@@ -556,7 +556,7 @@ img {
       <div>
         Try it out <a href="https://grid.glitches.me/" target="_blank">here</a>.
       </div>
-    </div>`},{featured:!0,img:"/2026-06-07-data-mama.jpg",title:"🤖Data Trash Snack Bar",path:"data-trash",alt:"Naoto on a stage in a flashy costume, walking through words projected on a wall.",media:"Performance",year:"2026",text:it`
+    </div>`},{featured:!0,img:"/2026-06-07-data-mama.jpg",title:"🤖Data Trash Snack Bar",path:"data-trash-snack-bar",alt:"Naoto on a stage in a flashy costume, walking through words projected on a wall.",media:"Performance",year:"2026",text:it`
     <div>
       <div>
         Showing of the TalentLAB residency as a collective Data Mama (<a href="https://danxxxu.github.io/" target="_blank">Dan Xu</a>, <a href="https://yurikasyamamoto.com/" target="_blank">Yurika Yamamoto</a>, <a href="https://www.instagram.com/pinyaooo/" target="_blank">Pinyao Liu</a> and Naoto Hieda).
