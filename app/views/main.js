@@ -311,7 +311,7 @@ const contents = [
     featured: true,
     img: "/2026-06-07-data-mama.jpg",
     title: "🤖Data Trash Snack Bar",
-    path: "data-trash",
+    path: "data-trash-snack-bar",
     alt: "Naoto on a stage in a flashy costume, walking through words projected on a wall.",
     // icon: "/favicon-32-banner.png",
     media: "Performance",
