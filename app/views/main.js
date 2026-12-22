@@ -104,8 +104,11 @@ img {
     >div {
       padding: 10px;
     }
-    div:not(:last-child) {
+    >div:not(:last-child) {
       margin-bottom: 10px;
+    }
+    fieldset {
+      margin: 5px;
     }
   }
 }
@@ -176,7 +179,7 @@ img {
 class Element {
   constructor(params) {
     this.params = params;
-    this.minimized = false//!!params.featured === false;
+    this.minimized = !!params.featured === false;
     this.maximized = false;
   }
   toggleMinimize() {
@@ -200,6 +203,7 @@ class Element {
       encodeURIComponent(this.params.title);
     if (currentProject && currentProject == path) {
       this.maximized = true;
+      this.minimized = false;
     }
     else {
       this.maximized = false;
@@ -223,7 +227,7 @@ class Element {
     return html`
     <div class="window-wrap">
       <div class="window" id="${ path }">
-        <div class="title-bar">
+        <div class="title-bar" onclick=${ maximize }>
           <div class="title-bar-text">
             ${ this.params.icon ? html`
             <img class="icon" src="${ this.params.icon }" />
@@ -235,10 +239,12 @@ class Element {
             <button aria-label="Maximize" onclick=${ maximize }></button>
           </div>
         </div>
-        <div class="window-body ${ this.minimized ? "no-display" : "" }">
-          ${ this.params.img ? html`<img onclick=${ maximize } alt="${ this.alt }" src="${ this.params.img }" />` : "" }
-          ${ this.params.alt && (this.maximized || this.params.img == null) ? html`<div><i>${ this.params.alt }</i></div>` : "" }
-          ${ this.params.text && (this.maximized || this.params.img == null) ? html`<div>${ this.params.text }</div>` : "" }
+        <div class="window-body">
+          ${ this.minimized ? "" : html`
+            ${ this.params.img ? html`<img onclick=${ maximize } alt="${ this.alt }" src="${ this.params.img }" />` : "" }
+            ${ this.params.alt && (this.maximized || this.params.img == null) ? html`<div><i>Alt text: ${ this.params.alt }</i></div>` : "" }
+            ${ this.params.text && (this.maximized || this.params.img == null) ? html`<div>${ this.params.text }</div>` : "" }
+          `}
         </div>
         <div class="status-bar">
           <div class="status-bar-field">
@@ -259,11 +265,11 @@ class Element {
 }
 const contents = [
   {
-    featured: false,
+    featured: true,
     img: "/underconstruction.gif",
     title: "🚧#UnderConstruction",
     path: "under-construction",
-    alt: "under construction 90s banner",
+    alt: "Under construction 90s banner with flickering colors on the logo.",
     // icon: "/favicon-32-new.png",
     media: "GIF",
     progress: 1,
@@ -284,7 +290,7 @@ const contents = [
     img: "/2026-11-10-grid.png",
     title: "grid.glitches.me",
     path: "grid-glitches-me",
-    alt: "three hand-drawn grids, shaping like a flower, swirl and curly lines shaping outline of x, on a white background",
+    alt: "Three hand-drawn grids, shaping like a flower, swirl and curly lines shaping outline of x, on a white background.",
     icon: "/grid-favicon32.ico",
     media: "Net Art",
     year: "2026",
@@ -306,7 +312,7 @@ const contents = [
     img: "/2026-06-07-data-mama.jpg",
     title: "🤖Data Trash Snack Bar",
     path: "data-trash",
-    alt: "Naoto on a stage in a flashy costume, walking through words projected on a wall",
+    alt: "Naoto on a stage in a flashy costume, walking through words projected on a wall.",
     // icon: "/favicon-32-banner.png",
     media: "Performance",
     year: "2026",
@@ -331,7 +337,7 @@ const contents = [
     img: "/2026-07-14-banner.jpeg",
     title: "Banner Series",
     path: "banners",
-    alt: "banner of naoto overlaid on gif images hanging on a fence, in front of a church",
+    alt: "A banner of naoto overlaid on gif images hanging on a fence blocking a path towards a church.",
     icon: "/favicon-32-banner.png",
     media: "Banner",
     year: "2021-2024",
@@ -377,7 +383,7 @@ The project card.glitches.me, which merges the web technology with embodied danc
     img: "https://naoto-portfolio.glitches.me/2025-11-14-yoshino.jpg",
     title: "Naoto's Cards",
     path: "naotos-cards",
-    alt: "naoto's cards displayed",
+    alt: "Tens of naoto's cards scattered on a plinth.",
     icon: "/favicon-32.png",
     media: "Printed cards",
     year: "2022-",
@@ -406,48 +412,51 @@ The project card.glitches.me, which merges the web technology with embodied danc
       </div>
     </div>`,
   },
-  // {
-  //   featured: false,
-  //   img: "/J.GUEVARA-N.%20HIEDA-MODINA_urska%20boljkovac%20(72).jpeg",
-  //   alt: "naoto and jorge on the stage performing in front of a green screen and a projection surface",
-  //   title: "SFDCANBAC++",
-  //   icon: "/favicon-32-bp.png",
-  //   media: "Media dance",
-  //   year: "2024",
-  //   text: html`
-  //   <div>
-  //     <p>Currently on tour: <a href="https://cndb.ro/new_events/stage-for-digital-contagious-and-networked-bodies-and-code-sfdcanbac/" target="_blank">CNDB</a> & <a href="https://www.kinosiska.si/en/dogodek/cofestival-2024/" target="_blank">Kino Šiška</a></p>
-  //     <p> Bodies, colorful objects, live-codes and glitter pixels continuously change their constellations on the stage – superimposing and subtracting, grouping and ungrouping – while the abundance of “actors” never arrives to a specific form.</p>
-  //     <p> Artists: Jorge Guevara and Naoto Hieda</p>
-  //     <p> Technical Mentorship and development: Andreia Matos, William Primett and Nuno N. Correia</p>
-  //     <p> Tech support: Kino Šiška</p>
-  //     <p>
-  //     Photo: Urška Boljkovac/Kino Šiška
-  //     </p>
-  //     <p> The work is created within the framework of the <a href="https://modina.eu/projects/sfdcanbac/" target="_blank">MODINA</a> project.</p>
-  //     <p>Try the interactive version <a href="https://sfdcanbac-ux.glitch.me/" target="_blank">here</a>!</p>
-  //   </div>`,
-  // },
-  // {
-  //   featured: false,
-  //   img: "/2023-06-14-syms.jpg",
-  //   title: "📺Show You My Screen",
-  //   alt: "many windows I don't understand",
-  //   media: "Net Art",
-  //   year: "2023",
-  //   text: html`
-  //   <div>
-  //     <div>
-  //       Some net art performance. You can find the video 
-  //       <a href="https://www.youtube.com/watch?v=rQzWtLS43mc"
-  //       target="_blank">
-  //       here</a>.
-  //     </div>
-  //   </div>`,
-  // },
+  {
+    featured: false,
+    img: "/J.GUEVARA-N.%20HIEDA-MODINA_urska%20boljkovac%20(72).jpeg",
+    alt: "naoto and jorge on the stage performing in front of a green screen and a projection surface",
+    title: "SFDCANBAC++",
+    path: "sfdcanbac",
+    icon: "/favicon-32-bp.png",
+    media: "Media dance",
+    year: "2024",
+    text: html`
+    <div>
+      <p>Toured through: STL (EE), CNDB (RO) and  Kino Šiška (SI)</p>
+      <p> Bodies, colorful objects, live-codes and glitter pixels continuously change their constellations on the stage – superimposing and subtracting, grouping and ungrouping – while the abundance of “actors” never arrives to a specific form.</p>
+      <p> Artists: Jorge Guevara and Naoto Hieda</p>
+      <p> Technical Mentorship and development: Andreia Matos, William Primett and Nuno N. Correia</p>
+      <p> Tech support: Kino Šiška</p>
+      <p>
+      Photo: Urška Boljkovac/Kino Šiška
+      </p>
+      <p> The work is created within the framework of the <a href="https://modina.eu/projects/sfdcanbac/" target="_blank">MODINA</a> project.</p>
+      <p>Try the interactive version <a href="https://mcdo-ux.glitches.me/" target="_blank">here</a>!</p>
+    </div>`,
+  },
+  {
+    featured: false,
+    img: "/2023-06-14-syms.jpg",
+    title: "📺Show You My Screen",
+    path: "show-you-my-screen",
+    alt: "Many windows shown on a desktop with a silhouette of Naoto.",
+    media: "Net Art",
+    year: "2023",
+    text: html`
+    <div>
+      <div>
+        Some net art performance. You can find the video 
+        <a href="https://www.youtube.com/watch?v=rQzWtLS43mc"
+        target="_blank">
+        here</a>.
+      </div>
+    </div>`,
+  },
   {
     featured: true,
     title: "🔮Who is Naoto?",
+    path: "who-is-naoto",
     // icon: "/favicon-32-new.png",
     media: "Quote",
     year: "2024",
@@ -462,11 +471,11 @@ Who is Naoto Hieda? Seems to me, is the essential, existential question that Nao
     </div>`,
   },
   {
-    featured: false,
+    featured: true,
     img: "https://img.glitches.me/images/2022/02/13/banner.jpg",
     title: "#NaotoHieda",
     path: "naotohieda",
-    alt: "hashtag naoto hieda, an artwork of a printed banner",
+    alt: "An artwork of a printed banner hanging on a scaffold in a gallery space.",
     icon: "/favicon-32-nh.png",
     media: "Banner",
     year: "2022",
@@ -483,8 +492,9 @@ Who is Naoto Hieda? Seems to me, is the essential, existential question that Nao
     </div>`,
   },
   {
-    featured: false,
+    featured: true,
     img: "https://img.glitches.me/images/2023/07/26/20230722_KHM_RundgangDSC_0739_c_Doerthe_Boxberg_sq.jpg",
+    alt: "Naoto with a shiny jacket, painting glitter nail polish on a guest's nails wearing rings.",
     title: "Naoto's Nail Salon",
     path: "nail-salon",
     icon: "/favicon-32-nail.png",
@@ -504,9 +514,9 @@ Who is Naoto Hieda? Seems to me, is the essential, existential question that Nao
     </div>`,
   },
   {
-    featured: false,
+    featured: true,
     img: "53378405309_445f9d96f6_o.jpg",
-    alt: "media installation with construction fences, prints and projections",
+    alt: "Media installation with construction fences, prints and projections.",
     title: "Hydra Workshops",
     path: "workshops",
     icon: "/favicon-32-dw.png",
@@ -530,34 +540,35 @@ Who is Naoto Hieda? Seems to me, is the essential, existential question that Nao
       </p>
     </div>`,
   },
-  // {
-  //   featured: false,
-  //   img: "/aquapark.jpg",
-  //   alt: "abstract image generated by code",
-  //   title: "🟩IIOANA - Aqua Park (underground demo music video)",
-  //   // icon: "/favicon-32-dw.png",
-  //   media: "Video",
-  //   year: "2024",
-  //   text: html`
-  //   <div>
-  //     <p>
-  //     As a (low-key) collaboration with Pițipunk singer and artist IIOANA, an alternative demo music video is created by Naoto Hieda using Hydra, a live code-able video synth and coding environment that runs directly in the browser.
-  //     </p>
-  //     <p>
-  //     Watch the video on <a href="https://www.youtube.com/watch?v=QX6ddYl-F8g" target="_blank">Youtube</a>
-  //     </p>
-  //     <p>
-  //     To be screened at the Festival Internacional de la Imagen (Manizales, Colombia)
-  //     </p>
-  //     <p>
-  //     Article on <a href="https://www.creativeapplications.net/sound/iioana-aqua-park-underground-demo-music-video/g" target="_blank">CreativeApplications.Net</a>
-  //     </p>
-  //   </div>`,
-  // },
   {
     featured: false,
+    img: "/aquapark.jpg",
+    alt: "Abstract and colorful pattern generated by code.",
+    title: "🟩IIOANA - Aqua Park (underground demo music video)",
+    path: "aqua-park",
+    // icon: "/favicon-32-dw.png",
+    media: "Video",
+    year: "2024",
+    text: html`
+    <div>
+      <p>
+      As a (low-key) collaboration with Pițipunk singer and artist IIOANA, an alternative demo music video is created by Naoto Hieda using Hydra, a live code-able video synth and coding environment that runs directly in the browser.
+      </p>
+      <p>
+      Watch the video on <a href="https://www.youtube.com/watch?v=QX6ddYl-F8g" target="_blank">Youtube</a>
+      </p>
+      <p>
+      Screened at the Festival Internacional de la Imagen (Manizales, Colombia)
+      </p>
+      <p>
+      Article on <a href="https://www.creativeapplications.net/sound/iioana-aqua-park-underground-demo-music-video/g" target="_blank">CreativeApplications.Net</a>
+      </p>
+    </div>`,
+  },
+  {
+    featured: true,
     img: "https://bild.glitches.me/images/2023/03/09/_DSC1986fa8b502b7cfb68e8.jpg",
-    alt: "people sitting around and cutting vegetables",
+    alt: "Six people gathering around and cutting vegetables collectively at night",
     title: "Naoto's Festival",
     path: "naotos-festival",
     icon: "/favicon-32-festival.png",
@@ -574,7 +585,7 @@ Who is Naoto Hieda? Seems to me, is the essential, existential question that Nao
   // {
   //   featured: false,
   //   img: "https://img.glitches.me/images/2022/08/31/IMG_1034.jpg",
-  //   alt: "naoto and jorge posing in front of best practices printed banner on a scaffold",
+  //   alt: "Naoto and Jorge posing in front of best practices printed banner on a scaffold.",
   //   title: "#BestPractices",
   //   icon: "/favicon-32-bp.png",
   //   media: "Media dance",
@@ -593,11 +604,11 @@ Who is Naoto Hieda? Seems to me, is the essential, existential question that Nao
   //   </div>`,
   // },
   {
-    featured: false,
+    featured: true,
     img: "/thesis.jpg",
     title: "📕Neuroqueerness and Decolonization in Media art",
     path: "khm-thesis",
-    alt: "thesis covered in colorful pattern, standing next to a postcard with parrots with the same color scheme",
+    alt: "Thesis covered in colorful pattern, standing next to a postcard with parrots with the same color scheme.",
     media: "Publication",
     year: "2023",
     text: html`
@@ -607,24 +618,28 @@ Who is Naoto Hieda? Seems to me, is the essential, existential question that Nao
       </div>
     </div>`,
   },
-  // {
-  //   featured: false,
-  //   img: "https://bild.glitches.me/images/2022/11/05/IMG_4392.jpg",
-  //   title: "🍊Lulogear",
-  //   alt: "lithography print of a gear mixed with fruit",
-  //   media: "Lithography",
-  //   year: "2022",
-  //   text: html`
-  //   <div>
-  //     <div>
-  //       Lithography print made at National University of Colombia at Vanessa Nieto's class. The motif is gears and lulo, a colombian fruit.
-  //     </div>
-  //   </div>`,
-  // },
   {
     featured: false,
+    img: "https://bild.glitches.me/images/2022/11/05/IMG_4392.jpg",
+    title: "🍊Lulogear",
+    path: "lulogear",
+    alt: "Black on white lithography print of a gear morphed with Lulo fruit.",
+    media: "Lithography",
+    year: "2022",
+    text: html`
+    <div>
+      <div>
+        Lithography print made at National University of Colombia at Vanessa Nieto's class. The motif is gears and lulo, a colombian fruit.
+      </div>
+      <div>
+        Animated version on <a href="https://openprocessing.org/@u104460/1918170" target="_blank">OpenProcessing</a>.
+      </div>
+    </div>`,
+  },
+  {
+    featured: true,
     img: "https://bild.glitches.me/images/2022/09/24/naoto_spektrum.gif",
-    alt: "video screened in a station",
+    alt: "Video screened in an advertisement screen at a station, shown as an animated gif, counting numbers with fingers but as binary count.",
     title: "🌈#spektrum",
     path: "spektrum",
     // icon: "/favicon-32-riso.png",
@@ -640,51 +655,54 @@ Who is Naoto Hieda? Seems to me, is the essential, existential question that Nao
       </p>
     </div>`,
   },
-  // {
-  //   featured: false,
-  //   img: "https://img.glitches.me/images/2022/03/15/riso_.jpg",
-  //   alt: "riso.glitches.me, a mass printed risograph work",
-  //   title: "riso.glitches.me",
-  //   icon: "/favicon-32-riso.png",
-  //   media: "Risography print",
-  //   year: "2022",
-  //   text: html`
-  //   <div>
-  //     <p>
-  //       riso.glitches.me is an artwork consisting of risograph prints of the artist’s brain and a custom-made computer program.
-  //     </p>
-  //     <p>
-  //       Image processing is applied to an MRI scan pattern of the brain, and the output is printed as 2-color risograph. The image processing is sophisticatedly designed so that the printing offset of risograph generates different shading for each print from the same set of master patterns. 
-  //     </p>
-  //     <p>
-  //       Details can be found on <a href="https://riso.glitches.me/" target="_blank">riso.glitches.me</a>. Photo by Pola Museum Annex.
-  //     </p>
-  //   </div>`,
-  // },
-  // {
-  //   featured: false,
-  //   img: "https://img.glitches.me/images/2022/02/26/glitchme.jpg",
-  //   alt: "glitch me with flor de fuego",
-  //   title: "🤖GlitchMe3D",
-  //   media: "Mixed media",
-  //   year: "2020-2022",
-  //   text: html`
-  //   <div>
-  //     <p>
-  //       Project with <a href="https://flordefuego.github.io/" target="_blank">Flor de Fuego</a> as part of fellowship at Academy for Theater and Digitality (Dortmund, Germany).
-  //     </p>
-  //     <p>
-  //       GlitchMe is a laboratory of witchcraft around composition of scenic objects and decomposition of algorithms invoking a network of feedback loops. Digitality can become dreams moving and interacting in multiple spaces in a non-linear time. Through feedback loops we create windows that can open new possibilities to narrate distorted and glitched worlds.
-  //     </p>
-  //     <p>
-  //       Details can be found on <a href="https://3d.glitches.me/" target="_blank">3d.glitches.me</a>.
-  //     </p>
-  //   </div>`,
-  // },
   {
     featured: false,
+    img: "https://img.glitches.me/images/2022/03/15/riso_.jpg",
+    alt: "riso.glitches.me, a mass printed risograph work hanging on a wall.",
+    title: "riso.glitches.me",
+    path: "riso-glitches-me",
+    icon: "/favicon-32-riso.png",
+    media: "Risography print",
+    year: "2022",
+    text: html`
+    <div>
+      <p>
+        riso.glitches.me is an artwork consisting of risograph prints of the artist’s brain and a custom-made computer program.
+      </p>
+      <p>
+        Image processing is applied to an MRI scan pattern of the brain, and the output is printed as 2-color risograph. The image processing is sophisticatedly designed so that the printing offset of risograph generates different shading for each print from the same set of master patterns. 
+      </p>
+      <p>
+        Details can be found on <a href="https://riso.glitches.me/" target="_blank">riso.glitches.me</a>. Photo by Pola Museum Annex.
+      </p>
+    </div>`,
+  },
+  {
+    featured: false,
+    img: "https://img.glitches.me/images/2022/02/26/glitchme.jpg",
+    alt: "Two artist sitting across a table with colorful lights, projection on objects, and a monitor.",
+    title: "🤖GlitchMe3D",
+    path: "glitchme3d",
+    media: "Mixed media",
+    year: "2020-2022",
+    text: html`
+    <div>
+      <p>
+        Project with <a href="https://flordefuego.github.io/" target="_blank">Flor de Fuego</a> as part of fellowship at Academy for Theater and Digitality (Dortmund, Germany).
+      </p>
+      <p>
+        GlitchMe is a laboratory of witchcraft around composition of scenic objects and decomposition of algorithms invoking a network of feedback loops. Digitality can become dreams moving and interacting in multiple spaces in a non-linear time. Through feedback loops we create windows that can open new possibilities to narrate distorted and glitched worlds.
+      </p>
+      <p>
+        Details can be found on <a href="https://3d.glitches.me/" target="_blank">3d.glitches.me</a>.
+      </p>
+    </div>`,
+  },
+  {
+    featured: true,
     // img: "https://img.glitches.me/images/2022/08/31/IMG_1034.jpg",
     title: "🖼Portfolio",
+    path: "portfolio",
     media: "Net art",
     year: "2014-",
     text: html`
@@ -696,6 +714,7 @@ Who is Naoto Hieda? Seems to me, is the essential, existential question that Nao
     featured: true,
     // img: "https://img.glitches.me/images/2022/08/31/IMG_1034.jpg",
     title: "🎥Credits",
+    path: "credits",
     media: "Net art",
     year: "2026",
     text: html`
@@ -728,7 +747,6 @@ export default function(state, emit) {
             <div>
               Welcome to Naoto's homepage! Press image or maximize button on the top right of each window for more information.
             </div>
-
           </div>
         </div>
         ${ contents.map(e => e.html(state, emit)) }

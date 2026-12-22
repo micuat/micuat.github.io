@@ -3,20 +3,15 @@ import fs from "node:fs";
 import path from "node:path";
 import { defineConfig } from "vite";
 
+const root = process.cwd();
+const mainSource = fs.readFileSync(
+  path.resolve(root, "app/views/main.js"),
+  "utf8"
+);
+
 const routes = [
-  "under-construction",
-  "grid-glitches-me",
-  "data-trash",
-  "banners",
-  "card-glitches-me",
-  "naotos-cards",
-  "naotohieda",
-  "nail-salon",
-  "workshops",
-  "naotos-festival",
-  "khm-thesis",
-  "spektrum"
-];
+  ...mainSource.matchAll(/^\s*path:\s*["']([^"']+)["']/gm)
+].map((match) => match[1]);
 
 function generateRoutePages() {
   return {
