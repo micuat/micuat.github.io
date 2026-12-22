@@ -5,7 +5,7 @@ import html from "choo/html";
 import machine from "./stores/machine.js";
 
 // initialize choo
-const app = choo({ hash: true, href: false });
+const app = choo();
 app.use(machine);
 
 app.route("/*", notFound);
@@ -22,7 +22,7 @@ function notFound() {
 import mainView from "./views/main.js";
 
 app.route("/", mainView);
-app.route('#:project', mainView)
+app.route(':project', mainView)
 
 // start app
 app.mount("#choomount");

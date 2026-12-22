@@ -196,7 +196,9 @@ class Element {
   html(state, emit) {
     const currentProject = encodeURIComponent(state.params.project);
 
-    if (currentProject && currentProject == encodeURIComponent(this.params.title)) {
+    const path = this.params.path ? encodeURIComponent(this.params.path) : 
+      encodeURIComponent(this.params.title);
+    if (currentProject && currentProject == path) {
       this.maximized = true;
     }
     else {
@@ -210,7 +212,7 @@ class Element {
     const maximize = (e) => {
       this.toggleMaximize();
       if (this.maximized) {
-        emit("pushState", "#" + encodeURIComponent(this.params.title));
+        emit("pushState", "/" + path);
       }
       else {
         emit("pushState", "/");
@@ -220,7 +222,7 @@ class Element {
 
     return html`
     <div class="window-wrap">
-      <div class="window" id="${ encodeURIComponent(this.params.title) }">
+      <div class="window" id="${ path }">
         <div class="title-bar">
           <div class="title-bar-text">
             ${ this.params.icon ? html`
@@ -260,6 +262,7 @@ const contents = [
     featured: false,
     img: "/underconstruction.gif",
     title: "🚧#UnderConstruction",
+    path: "under-construction",
     alt: "under construction 90s banner",
     // icon: "/favicon-32-new.png",
     media: "GIF",
@@ -280,6 +283,7 @@ const contents = [
     featured: true,
     img: "/2026-11-10-grid.png",
     title: "grid.glitches.me",
+    path: "grid-glitches-me",
     alt: "three hand-drawn grids, shaping like a flower, swirl and curly lines shaping outline of x, on a white background",
     icon: "/grid-favicon32.ico",
     media: "Net Art",
@@ -301,6 +305,7 @@ const contents = [
     featured: true,
     img: "/2026-06-07-data-mama.jpg",
     title: "🤖Data Trash Snack Bar",
+    path: "data-trash",
     alt: "Naoto on a stage in a flashy costume, walking through words projected on a wall",
     // icon: "/favicon-32-banner.png",
     media: "Performance",
@@ -325,6 +330,7 @@ const contents = [
     featured: true,
     img: "/2026-07-14-banner.jpeg",
     title: "Banner Series",
+    path: "banners",
     alt: "banner of naoto overlaid on gif images hanging on a fence, in front of a church",
     icon: "/favicon-32-banner.png",
     media: "Banner",
@@ -351,6 +357,7 @@ const contents = [
     featured: true,
     img: "https://naoto-portfolio.glitches.me/lace.jpg",
     title: "♠️card.glitches.me",
+    path: "card-glitches-me",
     alt: "A photo taken during a workshop. Many cards are laid on green dance floor in a random fashion. A bare foot is seen at the top.",
     // icon: "/favicon-32-banner.png",
     media: "Cards, Net art",
@@ -369,6 +376,7 @@ The project card.glitches.me, which merges the web technology with embodied danc
     featured: true,
     img: "https://naoto-portfolio.glitches.me/2025-11-14-yoshino.jpg",
     title: "Naoto's Cards",
+    path: "naotos-cards",
     alt: "naoto's cards displayed",
     icon: "/favicon-32.png",
     media: "Printed cards",
@@ -457,6 +465,7 @@ Who is Naoto Hieda? Seems to me, is the essential, existential question that Nao
     featured: false,
     img: "https://img.glitches.me/images/2022/02/13/banner.jpg",
     title: "#NaotoHieda",
+    path: "naotohieda",
     alt: "hashtag naoto hieda, an artwork of a printed banner",
     icon: "/favicon-32-nh.png",
     media: "Banner",
@@ -477,6 +486,7 @@ Who is Naoto Hieda? Seems to me, is the essential, existential question that Nao
     featured: false,
     img: "https://img.glitches.me/images/2023/07/26/20230722_KHM_RundgangDSC_0739_c_Doerthe_Boxberg_sq.jpg",
     title: "Naoto's Nail Salon",
+    path: "nail-salon",
     icon: "/favicon-32-nail.png",
     media: "Performance",
     year: "2022-2023",
@@ -498,7 +508,8 @@ Who is Naoto Hieda? Seems to me, is the essential, existential question that Nao
     img: "53378405309_445f9d96f6_o.jpg",
     alt: "media installation with construction fences, prints and projections",
     title: "Hydra Workshops",
-    icon: "favicon-32-dw.png",
+    path: "workshops",
+    icon: "/favicon-32-dw.png",
     media: "Workshop",
     year: "2021-",
     text: html`
@@ -548,6 +559,7 @@ Who is Naoto Hieda? Seems to me, is the essential, existential question that Nao
     img: "https://bild.glitches.me/images/2023/03/09/_DSC1986fa8b502b7cfb68e8.jpg",
     alt: "people sitting around and cutting vegetables",
     title: "Naoto's Festival",
+    path: "naotos-festival",
     icon: "/favicon-32-festival.png",
     media: "Exhibition, Performance",
     year: "2023",
@@ -584,6 +596,7 @@ Who is Naoto Hieda? Seems to me, is the essential, existential question that Nao
     featured: false,
     img: "/thesis.jpg",
     title: "📕Neuroqueerness and Decolonization in Media art",
+    path: "khm-thesis",
     alt: "thesis covered in colorful pattern, standing next to a postcard with parrots with the same color scheme",
     media: "Publication",
     year: "2023",
@@ -613,6 +626,7 @@ Who is Naoto Hieda? Seems to me, is the essential, existential question that Nao
     img: "https://bild.glitches.me/images/2022/09/24/naoto_spektrum.gif",
     alt: "video screened in a station",
     title: "🌈#spektrum",
+    path: "spektrum",
     // icon: "/favicon-32-riso.png",
     media: "Video",
     year: "2021",
