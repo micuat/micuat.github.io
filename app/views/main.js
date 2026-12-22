@@ -515,7 +515,7 @@ Who is Naoto Hieda? Seems to me, is the essential, existential question that Nao
   },
   {
     featured: true,
-    img: "53378405309_445f9d96f6_o.jpg",
+    img: "/53378405309_445f9d96f6_o.jpg",
     alt: "Media installation with construction fences, prints and projections.",
     title: "Hydra Workshops",
     path: "workshops",
