@@ -666,7 +666,7 @@ Who is Naoto Hieda? Seems to me, is the essential, existential question that Nao
       <p>
         Naoto’s Nail Salon is a nail salon by Naoto. Everyone is invited to have nails done for free. It was founded on 28th September 2022 at the National University of Colombia, Bogotá during a writing seminar as a response to a topic around hands.
       </p>
-    </div>`},{featured:!0,img:"53378405309_445f9d96f6_o.jpg",alt:"Media installation with construction fences, prints and projections.",title:"Hydra Workshops",path:"workshops",icon:"/favicon-32-dw.png",media:"Workshop",year:"2021-",text:it`
+    </div>`},{featured:!0,img:"/53378405309_445f9d96f6_o.jpg",alt:"Media installation with construction fences, prints and projections.",title:"Hydra Workshops",path:"workshops",icon:"/favicon-32-dw.png",media:"Workshop",year:"2021-",text:it`
     <div>
       <p>
         I have been giving Hydra beginner workshops, including a youth workshop by Naoto Hieda & Franka Osthoff took place at <a href="https://www.digitale-welten.org" target="_blank">Digitale Welten 2023</a> (Photo: Lenz aka. Eray Aydin).
